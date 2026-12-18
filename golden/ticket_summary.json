@@ -6,20 +6,26 @@
       "prompt_version": "1.0.0",
       "task": "ticket_summary",
       "input": {
-        "id": "MIG-101",
+        "id": "REC-001",
         "title": "Legacy auth module migration",
-        "requester": "platform@example.com",
+        "requester": "eng@example.com",
         "priority": "urgent",
         "status": "open",
-        "description": "The legacy auth module is Python 2, depends on deprecated crypto, and has sparse tests. It handles login, session tokens, and password resets."
+        "description": "Migrate Python 2 auth module with deprecated crypto and sparse tests."
       },
       "expect": {
         "severity": "critical",
         "category": "migration",
-        "entities": ["legacy", "auth"],
-        "summary_keywords": ["legacy", "auth"]
+        "entities": [
+          "auth",
+          "legacy"
+        ],
+        "summary_keywords": [
+          "legacy",
+          "auth"
+        ]
       },
-      "mock": "{\"severity\": \"critical\", \"category\": \"migration\", \"entities\": [\"legacy\", \"auth\", \"python2\"], \"summary\": \"The legacy auth module is Python 2 with deprecated crypto and sparse tests, making it a high-risk migration target.\"}"
+      "mock": "{\"severity\": \"critical\", \"category\": \"migration\", \"entities\": [\"auth\", \"legacy\", \"domain\"], \"summary\": \"Legacy auth module migration: legacy; auth.\"}"
     },
     {
       "id": "ts-002",
@@ -27,20 +33,26 @@
       "prompt_version": "1.0.0",
       "task": "ticket_summary",
       "input": {
-        "id": "MIG-102",
-        "title": "Strangler fig migration plan",
-        "requester": "architect@example.com",
+        "id": "REC-002",
+        "title": "Strangler fig for billing service",
+        "requester": "arch@example.com",
         "priority": "high",
         "status": "open",
-        "description": "Use a strangler fig approach: wrap the legacy module behind a new interface, migrate one endpoint at a time, and keep the old path until tests pass."
+        "description": "Wrap billing service behind new interface; migrate endpoints one by one."
       },
       "expect": {
         "severity": "high",
         "category": "migration",
-        "entities": ["strangler", "tests"],
-        "summary_keywords": ["strangler", "tests"]
+        "entities": [
+          "billing",
+          "strangler"
+        ],
+        "summary_keywords": [
+          "strangler",
+          "billing"
+        ]
       },
-      "mock": "{\"severity\": \"high\", \"category\": \"migration\", \"entities\": [\"strangler\", \"tests\", \"interface\"], \"summary\": \"The plan uses a strangler fig approach, migrating one endpoint at a time while keeping the old path until tests pass.\"}"
+      "mock": "{\"severity\": \"high\", \"category\": \"migration\", \"entities\": [\"billing\", \"strangler\", \"domain\"], \"summary\": \"Strangler fig for billing service: strangler; billing.\"}"
     },
     {
       "id": "ts-003",
@@ -48,20 +60,215 @@
       "prompt_version": "1.0.0",
       "task": "ticket_summary",
       "input": {
-        "id": "MIG-103",
-        "title": "Diff review checklist",
+        "id": "REC-003",
+        "title": "Test coverage gap in payments",
+        "requester": "qa@example.com",
+        "priority": "high",
+        "status": "open",
+        "description": "Payments module has 40% coverage; add characterization tests first."
+      },
+      "expect": {
+        "severity": "high",
+        "category": "testing",
+        "entities": [
+          "payments",
+          "coverage"
+        ],
+        "summary_keywords": [
+          "coverage",
+          "tests"
+        ]
+      },
+      "mock": "{\"severity\": \"high\", \"category\": \"testing\", \"entities\": [\"payments\", \"coverage\", \"domain\"], \"summary\": \"Test coverage gap in payments: coverage; tests.\"}"
+    },
+    {
+      "id": "ts-004",
+      "prompt_id": "ticket_summary",
+      "prompt_version": "1.0.0",
+      "task": "ticket_summary",
+      "input": {
+        "id": "REC-004",
+        "title": "Diff review for refactor PR",
         "requester": "reviewer@example.com",
         "priority": "medium",
         "status": "open",
-        "description": "Review generated diffs for scope creep, secret leakage, and behavior changes. Run the test suite and approve only when tests are green and the diff is minimal."
+        "description": "Review generated diff for scope creep and behavior changes."
       },
       "expect": {
         "severity": "medium",
-        "category": "testing",
-        "entities": ["diff", "review"],
-        "summary_keywords": ["diff", "review"]
+        "category": "review",
+        "entities": [
+          "diff",
+          "review"
+        ],
+        "summary_keywords": [
+          "diff",
+          "review"
+        ]
       },
-      "mock": "{\"severity\": \"medium\", \"category\": \"testing\", \"entities\": [\"diff\", \"review\", \"tests\"], \"summary\": \"The diff review checklist checks scope creep, secret leakage, and behavior changes, then runs tests before approval.\"}"
+      "mock": "{\"severity\": \"medium\", \"category\": \"review\", \"entities\": [\"diff\", \"review\", \"domain\"], \"summary\": \"Diff review for refactor PR: diff; review.\"}"
+    },
+    {
+      "id": "ts-005",
+      "prompt_id": "ticket_summary",
+      "prompt_version": "1.0.0",
+      "task": "ticket_summary",
+      "input": {
+        "id": "REC-005",
+        "title": "Rollback plan for DB migration",
+        "requester": "dba@example.com",
+        "priority": "high",
+        "status": "open",
+        "description": "Schema migration needs tested rollback before go-live."
+      },
+      "expect": {
+        "severity": "high",
+        "category": "migration",
+        "entities": [
+          "database",
+          "rollback"
+        ],
+        "summary_keywords": [
+          "rollback",
+          "database"
+        ]
+      },
+      "mock": "{\"severity\": \"high\", \"category\": \"migration\", \"entities\": [\"database\", \"rollback\", \"domain\"], \"summary\": \"Rollback plan for DB migration: rollback; database.\"}"
+    },
+    {
+      "id": "ts-006",
+      "prompt_id": "ticket_summary",
+      "prompt_version": "1.0.0",
+      "task": "ticket_summary",
+      "input": {
+        "id": "REC-006",
+        "title": "Dependency mapping for monolith",
+        "requester": "arch@example.com",
+        "priority": "medium",
+        "status": "open",
+        "description": "Map legacy monolith dependencies before splitting services."
+      },
+      "expect": {
+        "severity": "medium",
+        "category": "architecture",
+        "entities": [
+          "monolith",
+          "dependencies"
+        ],
+        "summary_keywords": [
+          "dependencies",
+          "monolith"
+        ]
+      },
+      "mock": "{\"severity\": \"medium\", \"category\": \"architecture\", \"entities\": [\"monolith\", \"dependencies\", \"domain\"], \"summary\": \"Dependency mapping for monolith: dependencies; monolith.\"}"
+    },
+    {
+      "id": "ts-007",
+      "prompt_id": "ticket_summary",
+      "prompt_version": "1.0.0",
+      "task": "ticket_summary",
+      "input": {
+        "id": "REC-007",
+        "title": "Code generation for API client",
+        "requester": "eng@example.com",
+        "priority": "low",
+        "status": "open",
+        "description": "Generate typed API client from OpenAPI spec."
+      },
+      "expect": {
+        "severity": "low",
+        "category": "generation",
+        "entities": [
+          "api",
+          "client"
+        ],
+        "summary_keywords": [
+          "client",
+          "generation"
+        ]
+      },
+      "mock": "{\"severity\": \"low\", \"category\": \"generation\", \"entities\": [\"api\", \"client\", \"domain\"], \"summary\": \"Code generation for API client: client; generation.\"}"
+    },
+    {
+      "id": "ts-008",
+      "prompt_id": "ticket_summary",
+      "prompt_version": "1.0.0",
+      "task": "ticket_summary",
+      "input": {
+        "id": "REC-008",
+        "title": "Green test loop for migration",
+        "requester": "qa@example.com",
+        "priority": "high",
+        "status": "open",
+        "description": "Run pytest loop until all migration tests pass."
+      },
+      "expect": {
+        "severity": "high",
+        "category": "testing",
+        "entities": [
+          "pytest",
+          "loop"
+        ],
+        "summary_keywords": [
+          "tests",
+          "green"
+        ]
+      },
+      "mock": "{\"severity\": \"high\", \"category\": \"testing\", \"entities\": [\"pytest\", \"loop\", \"domain\"], \"summary\": \"Green test loop for migration: tests; green.\"}"
+    },
+    {
+      "id": "ts-009",
+      "prompt_id": "ticket_summary",
+      "prompt_version": "1.0.0",
+      "task": "ticket_summary",
+      "input": {
+        "id": "REC-009",
+        "title": "Risk: hidden callers of legacy API",
+        "requester": "arch@example.com",
+        "priority": "high",
+        "status": "open",
+        "description": "Unknown callers may break when legacy API is removed."
+      },
+      "expect": {
+        "severity": "high",
+        "category": "risk",
+        "entities": [
+          "legacy",
+          "callers"
+        ],
+        "summary_keywords": [
+          "risk",
+          "callers"
+        ]
+      },
+      "mock": "{\"severity\": \"high\", \"category\": \"risk\", \"entities\": [\"legacy\", \"callers\", \"domain\"], \"summary\": \"Risk: hidden callers of legacy API: risk; callers.\"}"
+    },
+    {
+      "id": "ts-010",
+      "prompt_id": "ticket_summary",
+      "prompt_version": "1.0.0",
+      "task": "ticket_summary",
+      "input": {
+        "id": "REC-010",
+        "title": "Go-live checklist for migration",
+        "requester": "pm@example.com",
+        "priority": "medium",
+        "status": "open",
+        "description": "Confirm rollback, monitoring, and support readiness before go-live."
+      },
+      "expect": {
+        "severity": "medium",
+        "category": "migration",
+        "entities": [
+          "go-live",
+          "checklist"
+        ],
+        "summary_keywords": [
+          "go-live",
+          "checklist"
+        ]
+      },
+      "mock": "{\"severity\": \"medium\", \"category\": \"migration\", \"entities\": [\"go-live\", \"checklist\", \"domain\"], \"summary\": \"Go-live checklist for migration: go-live; checklist.\"}"
     }
   ]
 }

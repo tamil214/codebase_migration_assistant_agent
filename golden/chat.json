@@ -5,27 +5,170 @@
       "prompt_id": "chat_user",
       "prompt_version": "1.0.0",
       "task": "chat",
-      "input": { "message": "Which legacy module should be migrated first?" },
-      "expect": { "keywords": ["legacy", "module", "migrated"] },
-      "mock": "The legacy auth module should be migrated first because it is Python 2, uses deprecated crypto, and has sparse tests."
+      "input": {
+        "message": "How do I analyse a legacy module?"
+      },
+      "expect": {
+        "keywords": [
+          "legacy",
+          "module",
+          "analysis"
+        ]
+      },
+      "mock": "How do I analyse a legacy module? Answer: legacy; module; analysis."
     },
     {
       "id": "chat-002",
       "prompt_id": "chat_user",
       "prompt_version": "1.0.0",
       "task": "chat",
-      "input": { "message": "How do we keep tests green during migration?" },
-      "expect": { "keywords": ["tests", "green", "migration"] },
-      "mock": "Keep tests green by adding characterization tests before refactoring, running pytest in CI, and requiring coverage to stay above 80 percent during migration."
+      "input": {
+        "message": "What does a migration plan include?"
+      },
+      "expect": {
+        "keywords": [
+          "migration",
+          "plan",
+          "steps"
+        ]
+      },
+      "mock": "What does a migration plan include? Answer: migration; plan; steps."
     },
     {
       "id": "chat-003",
       "prompt_id": "chat_user",
       "prompt_version": "1.0.0",
       "task": "chat",
-      "input": { "message": "What should reviewers check in the diff?" },
-      "expect": { "keywords": ["diff", "review", "tests"] },
-      "mock": "Reviewers should check the diff for scope creep, secret leakage, and behavior changes, then run the tests before approving."
+      "input": {
+        "message": "How do I keep tests green?"
+      },
+      "expect": {
+        "keywords": [
+          "tests",
+          "loop",
+          "green"
+        ]
+      },
+      "mock": "How do I keep tests green? Answer: tests; loop; green."
+    },
+    {
+      "id": "chat-004",
+      "prompt_id": "chat_user",
+      "prompt_version": "1.0.0",
+      "task": "chat",
+      "input": {
+        "message": "What should the diff review check?"
+      },
+      "expect": {
+        "keywords": [
+          "diff",
+          "review",
+          "changes"
+        ]
+      },
+      "mock": "What should the diff review check? Answer: diff; review; changes."
+    },
+    {
+      "id": "chat-005",
+      "prompt_id": "chat_user",
+      "prompt_version": "1.0.0",
+      "task": "chat",
+      "input": {
+        "message": "How do I assess migration risk?"
+      },
+      "expect": {
+        "keywords": [
+          "risk",
+          "assessment",
+          "migration"
+        ]
+      },
+      "mock": "How do I assess migration risk? Answer: risk; assessment; migration."
+    },
+    {
+      "id": "chat-006",
+      "prompt_id": "chat_user",
+      "prompt_version": "1.0.0",
+      "task": "chat",
+      "input": {
+        "message": "What is the rollback plan?"
+      },
+      "expect": {
+        "keywords": [
+          "rollback",
+          "plan",
+          "migration"
+        ]
+      },
+      "mock": "What is the rollback plan? Answer: rollback; plan; migration."
+    },
+    {
+      "id": "chat-007",
+      "prompt_id": "chat_user",
+      "prompt_version": "1.0.0",
+      "task": "chat",
+      "input": {
+        "message": "How do I map dependencies?"
+      },
+      "expect": {
+        "keywords": [
+          "dependencies",
+          "mapping",
+          "legacy"
+        ]
+      },
+      "mock": "How do I map dependencies? Answer: dependencies; mapping; legacy."
+    },
+    {
+      "id": "chat-008",
+      "prompt_id": "chat_user",
+      "prompt_version": "1.0.0",
+      "task": "chat",
+      "input": {
+        "message": "Can you generate the new code?"
+      },
+      "expect": {
+        "keywords": [
+          "code",
+          "generation",
+          "migration"
+        ]
+      },
+      "mock": "Can you generate the new code? Answer: code; generation; migration."
+    },
+    {
+      "id": "chat-009",
+      "prompt_id": "chat_user",
+      "prompt_version": "1.0.0",
+      "task": "chat",
+      "input": {
+        "message": "Where are the coverage gaps?"
+      },
+      "expect": {
+        "keywords": [
+          "coverage",
+          "gaps",
+          "tests"
+        ]
+      },
+      "mock": "Where are the coverage gaps? Answer: coverage; gaps; tests."
+    },
+    {
+      "id": "chat-010",
+      "prompt_id": "chat_user",
+      "prompt_version": "1.0.0",
+      "task": "chat",
+      "input": {
+        "message": "Should we use strangler fig?"
+      },
+      "expect": {
+        "keywords": [
+          "strangler",
+          "fig",
+          "migration"
+        ]
+      },
+      "mock": "Should we use strangler fig? Answer: strangler; fig; migration."
     }
   ]
 }

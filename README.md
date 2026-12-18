@@ -118,7 +118,7 @@ and the bundle budget check.
 
 | Brief requirement | Implementation |
 | --- | --- |
-| Analyse a legacy module | Legacy-module eval docs, `/summarize`, agent tools, retrieval synonyms |
+| Analyse a legacy module | Legacy-module eval capstone, `/summarize`, agent tools, retrieval synonyms |
 | Plan a migration | Migration plan corpus, prompts, team graph specialists |
 | Generate changes | Agent tools and write tools mutate the migration corpus behind approval |
 | Run tests in a loop until green | Test-strategy corpus, bounded agent loops, diff review checklist |
@@ -143,6 +143,17 @@ runs the full stack on port 8000.
 ```powershell
 docker compose up --build
 ```
+
+## Capstone evidence
+
+Day-21/Day-23 artifacts live in capstone/:
+
+- capstone/solution_design.md — brief decomposition, topology, UI wireframe, eval plan
+- capstone/evaluation_plan.md — golden set, RAG eval, metrics
+- capstone/evaluation_cost_report.md — measured metrics and cost controls
+- capstone/red_team_report.md — attacks, mitigations, residual risks
+- capstone/architecture_note.md — components, guardrails, deployment, rollback
+- .github/workflows/ci.yml — lint, typecheck, test, and web gates
 
 ## Notes
 
