@@ -1,0 +1,16 @@
+# Migration Assistant — one-command full-stack deploy.
+# A single service builds the React client and serves it with the FastAPI
+# back end, so `docker compose up` is the whole deployment.
+services:
+  migration:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      # Optional overrides — copy .env.example values here or use env_file.
+      MIGRATION_LLM_PROVIDER: ${MIGRATION_LLM_PROVIDER:-openai-compatible}
+      MIGRATION_LLM_BASE_URL: ${MIGRATION_LLM_BASE_URL:-}
+      MIGRATION_LLM_API_KEY: ${MIGRATION_LLM_API_KEY:-}
+      MIGRATION_LLM_MODEL: ${MIGRATION_LLM_MODEL:-gpt-4o-mini}
+      MIGRATION_CORS_ORIGINS: ${MIGRATION_CORS_ORIGINS:-http://localhost:8000}
+    restart: unless-stopped

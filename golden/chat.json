@@ -1,0 +1,31 @@
+{
+  "cases": [
+    {
+      "id": "chat-001",
+      "prompt_id": "chat_user",
+      "prompt_version": "1.0.0",
+      "task": "chat",
+      "input": { "message": "Which legacy module should be migrated first?" },
+      "expect": { "keywords": ["legacy", "module", "migrated"] },
+      "mock": "The legacy auth module should be migrated first because it is Python 2, uses deprecated crypto, and has sparse tests."
+    },
+    {
+      "id": "chat-002",
+      "prompt_id": "chat_user",
+      "prompt_version": "1.0.0",
+      "task": "chat",
+      "input": { "message": "How do we keep tests green during migration?" },
+      "expect": { "keywords": ["tests", "green", "migration"] },
+      "mock": "Keep tests green by adding characterization tests before refactoring, running pytest in CI, and requiring coverage to stay above 80 percent during migration."
+    },
+    {
+      "id": "chat-003",
+      "prompt_id": "chat_user",
+      "prompt_version": "1.0.0",
+      "task": "chat",
+      "input": { "message": "What should reviewers check in the diff?" },
+      "expect": { "keywords": ["diff", "review", "tests"] },
+      "mock": "Reviewers should check the diff for scope creep, secret leakage, and behavior changes, then run the tests before approving."
+    }
+  ]
+}

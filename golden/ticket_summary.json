@@ -1,0 +1,67 @@
+{
+  "cases": [
+    {
+      "id": "ts-001",
+      "prompt_id": "ticket_summary",
+      "prompt_version": "1.0.0",
+      "task": "ticket_summary",
+      "input": {
+        "id": "MIG-101",
+        "title": "Legacy auth module migration",
+        "requester": "platform@example.com",
+        "priority": "urgent",
+        "status": "open",
+        "description": "The legacy auth module is Python 2, depends on deprecated crypto, and has sparse tests. It handles login, session tokens, and password resets."
+      },
+      "expect": {
+        "severity": "critical",
+        "category": "migration",
+        "entities": ["legacy", "auth"],
+        "summary_keywords": ["legacy", "auth"]
+      },
+      "mock": "{\"severity\": \"critical\", \"category\": \"migration\", \"entities\": [\"legacy\", \"auth\", \"python2\"], \"summary\": \"The legacy auth module is Python 2 with deprecated crypto and sparse tests, making it a high-risk migration target.\"}"
+    },
+    {
+      "id": "ts-002",
+      "prompt_id": "ticket_summary",
+      "prompt_version": "1.0.0",
+      "task": "ticket_summary",
+      "input": {
+        "id": "MIG-102",
+        "title": "Strangler fig migration plan",
+        "requester": "architect@example.com",
+        "priority": "high",
+        "status": "open",
+        "description": "Use a strangler fig approach: wrap the legacy module behind a new interface, migrate one endpoint at a time, and keep the old path until tests pass."
+      },
+      "expect": {
+        "severity": "high",
+        "category": "migration",
+        "entities": ["strangler", "tests"],
+        "summary_keywords": ["strangler", "tests"]
+      },
+      "mock": "{\"severity\": \"high\", \"category\": \"migration\", \"entities\": [\"strangler\", \"tests\", \"interface\"], \"summary\": \"The plan uses a strangler fig approach, migrating one endpoint at a time while keeping the old path until tests pass.\"}"
+    },
+    {
+      "id": "ts-003",
+      "prompt_id": "ticket_summary",
+      "prompt_version": "1.0.0",
+      "task": "ticket_summary",
+      "input": {
+        "id": "MIG-103",
+        "title": "Diff review checklist",
+        "requester": "reviewer@example.com",
+        "priority": "medium",
+        "status": "open",
+        "description": "Review generated diffs for scope creep, secret leakage, and behavior changes. Run the test suite and approve only when tests are green and the diff is minimal."
+      },
+      "expect": {
+        "severity": "medium",
+        "category": "testing",
+        "entities": ["diff", "review"],
+        "summary_keywords": ["diff", "review"]
+      },
+      "mock": "{\"severity\": \"medium\", \"category\": \"testing\", \"entities\": [\"diff\", \"review\", \"tests\"], \"summary\": \"The diff review checklist checks scope creep, secret leakage, and behavior changes, then runs tests before approval.\"}"
+    }
+  ]
+}
